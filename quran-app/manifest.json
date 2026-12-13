@@ -1,9 +1,19 @@
 {
-  "name": "Quran Companion",
-  "short_name": "Quran",
+  "name": "نور القرآن",
+  "short_name": "نور القرآن",
+  "description": "القرآن الكريم، القراءة، والاستماع والتسميع",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7f7f2",
-  "theme_color": "#123b32",
-  "lang": "en"
+  "background_color": "#f8f3e8",
+  "theme_color": "#073b2e",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
