@@ -1,6 +1,6 @@
 {
-  "appId": "com.fil.qurancompanion",
-  "appName": "Quran Companion",
+  "appId": "com.noor.quran",
+  "appName": "نور القرآن",
   "webDir": "dist",
   "bundledWebRuntime": false
 }
