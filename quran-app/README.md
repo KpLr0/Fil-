@@ -1,26 +1,35 @@
-# Quran Companion
+# نور القرآن | Noor Quran
 
-A mobile-first Quran reader and memorization companion with an original visual design. Features include surah browsing, Arabic text with English translation, English search, recitation audio, local saved ayat, daily reading goals, and guided ayah-by-ayah practice.
+A native Android and iOS Quran companion with an Arabic-first interface, a full-screen mushaf reader, selected-ayah playback, saved ayat, and microphone-based memorization practice.
 
-Quran text and translation load from AlQuran Cloud; recitation audio uses the Islamic Network CDN. An internet connection is required for fresh text, search, and audio. App shell and saved passages are cached or stored on the device.
+## Features
+
+- Arabic interface by default, with an English language option.
+- Mushaf reading with surah and juz navigation, Arabic page layout, optional translation, and adjustable Quran font size.
+- Reciter choices: Mishary Alafasy, Abdul Basit, Abdulrahman Al-Sudais, and Mahmoud Khalil Al-Husary.
+- Theme choices: emerald and gold, night, blue, and light.
+- Memorization mode hides the current ayah. The user recites into the microphone; if the device speech recognizer's Arabic transcript matches the ayah closely enough, the app reveals it. Otherwise it stays hidden for another attempt.
+- Personal bookmarks and a daily reading goal.
+- Noor Quran app name and custom icon for PWA, Android, and iOS builds.
+
+Quran text and translations load from AlQuran Cloud. Recitation audio loads from the Islamic Network CDN. Reading and saved ayat are kept on device, but the first full Quran load needs an internet connection.
+
+Speech recognition is provided by the operating system. It is an approximate transcript comparison, not tajweed, makhraj, or formal recitation certification. Recognition availability and transcript quality vary by device and Arabic locale. The Android and iOS apps request microphone and speech recognition permission only for memorization mode.
 
 ## Android APK
 
-Open **Actions → Quran Android APK → Run workflow**. Download the `quran-companion-android-apk` artifact when it finishes. It is a debug APK suitable for installation on a test device.
+The **Noor Quran Android APK** GitHub Actions workflow builds a debug APK. Download the `noor-quran-android-apk` artifact from the workflow run.
 
 ## iOS IPA
 
-Open **Actions → Quran iOS IPA → Run workflow**. The workflow now builds an IPA package even when Apple signing secrets are absent. Without signing assets, the artifact is **unsigned and cannot be installed on an iPhone**.
+The **Noor Quran iOS IPA** workflow builds an unsigned IPA package when Apple signing assets are not configured. That package is not installable on an iPhone until signed.
 
-To build a signed IPA for App Store distribution, add these repository Actions secrets:
+For a signed App Store IPA, configure these GitHub Actions repository secrets:
 
 - `IOS_CERTIFICATE_P12_BASE64`: base64-encoded Apple distribution certificate
 - `IOS_CERTIFICATE_PASSWORD`: certificate password
-- `IOS_PROVISIONING_PROFILE_BASE64`: base64-encoded App Store provisioning profile for `com.fil.qurancompanion`
+- `IOS_PROVISIONING_PROFILE_BASE64`: App Store profile for bundle ID `com.noor.quran`
 - `IOS_TEAM_ID`: Apple Developer team ID
 
-The provisioning profile must use the name **Quran Companion AppStore** to match the export configuration. Run the workflow again after adding the secrets to produce a signed IPA.
+The profile name expected by the current export step is **Noor Quran AppStore**. The iOS workflow also adds the microphone and speech recognition permission explanations to the generated native app.
 
-## Recitation scoring
-
-Practice currently supports listening, revealing, and stepping through ayat. Automated tajweed or recitation scoring needs a speech recognition service and credentials; the app does not claim to score recitations.
