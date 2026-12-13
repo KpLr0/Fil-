@@ -1,0 +1,6 @@
+{
+  "appId": "com.fil.qurancompanion",
+  "appName": "Quran Companion",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
