@@ -1,0 +1,1 @@
+const C="quran-companion-v1";self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html","./style.css","./app.js","./manifest.json"]))));self.addEventListener("fetch",e=>{if(new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request).then(x=>x||fetch(e.request).catch(()=>caches.match("./index.html"))))});
