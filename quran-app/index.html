@@ -28,7 +28,7 @@
 <section id="read" class="screen hide reader-screen">
 <div class="screen-head"><button class="back-btn" onclick="go('home')">›</button><div><small class="eyebrow" data-i18n="mushaf">المصحف الشريف</small><h1 data-i18n="quran">القرآن الكريم</h1></div><button class="head-icon" onclick="searchQuran()" aria-label="بحث">⌕</button></div>
 <select id="surah-select" aria-label="اختر السورة"></select>
-<div class="reader-controls"><button onclick="changePage(-1)">السابق</button><span id="page-label">الصفحة ١</span><button onclick="changePage(1)">التالي</button></div>
+<div class="reader-controls"><button id="page-prev" onclick="changePage(-1)">السابق</button><span id="page-label">الصفحة ١</span><button id="page-next" onclick="changePage(1)">التالي</button></div>
 <div id="reader" class="mushaf">جارٍ تحميل المصحف…</div>
 <div class="reader-footer"><button onclick="toggleTranslation()" id="translation-toggle">عرض الترجمة</button><button onclick="saveSelected()">♧ <span data-i18n="bookmark">حفظ الآية</span></button><button onclick="readSelected()">▶ <span data-i18n="listenAyah">استمع للآية</span></button></div>
 </section>
