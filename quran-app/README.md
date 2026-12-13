@@ -10,14 +10,16 @@ Open **Actions → Quran Android APK → Run workflow**. Download the `quran-com
 
 ## iOS IPA
 
-Apple signing assets are required to create an installable IPA. Add these repository Actions secrets:
+Open **Actions → Quran iOS IPA → Run workflow**. The workflow now builds an IPA package even when Apple signing secrets are absent. Without signing assets, the artifact is **unsigned and cannot be installed on an iPhone**.
+
+To build a signed IPA for App Store distribution, add these repository Actions secrets:
 
 - `IOS_CERTIFICATE_P12_BASE64`: base64-encoded Apple distribution certificate
 - `IOS_CERTIFICATE_PASSWORD`: certificate password
 - `IOS_PROVISIONING_PROFILE_BASE64`: base64-encoded App Store provisioning profile for `com.fil.qurancompanion`
 - `IOS_TEAM_ID`: Apple Developer team ID
 
-The provisioning profile must use the name **Quran Companion AppStore** to match the export configuration. Then run **Actions → Quran iOS IPA → Run workflow** and download the artifact.
+The provisioning profile must use the name **Quran Companion AppStore** to match the export configuration. Run the workflow again after adding the secrets to produce a signed IPA.
 
 ## Recitation scoring
 
