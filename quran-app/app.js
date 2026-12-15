@@ -49,4 +49,6 @@ function nextPracticeAyah(){if(practiceIndex+1>=practiceAyat.length){$("#mic-sta
 function resetPractice(){renderPracticeAyah()}
 const themeNames={emerald:"themeEmerald",night:"themeNight",blue:"themeBlue",light:"themeLight"};
 function localizeOptions(){for(const [value,key] of Object.entries(themeNames)){const o=$("#theme-setting").querySelector('option[value="'+value+'"]');if(o)o.textContent=tr(key)}}
+function playPracticeAyah(){if(practiceAyat[practiceIndex])playAyah(practiceAyat[practiceIndex].number)}
+Object.assign(window,{go,searchQuran,changePage,toggleTranslation,saveSelected,readSelected,playAyah,playPracticeAyah,startMic,resetPractice,nextPracticeAyah,changeLanguage,setGoal,setFont,setTranslation,setReciter,setTheme});
 localizeOptions();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});init();
