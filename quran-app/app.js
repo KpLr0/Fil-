@@ -9,7 +9,7 @@ en:{welcome:"PEACE BE UPON YOU",homeTitle:"Let the Qur’an<br>bring light to yo
 };
 function tr(k){return (words[uiLanguage]||words.ar)[k]||k}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
-function go(id){document.querySelectorAll("main .screen").forEach(s=>s.classList.add("hide"));$("#"+id).classList.remove("hide");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));if(id==="read")loadSurah(activeSurah);if(id==="bookmarks")renderBookmarks();if(id==="practice")preparePractice();window.scrollTo(0,0)}
+function go(id){document.body.classList.toggle("reading-mode",id==="read");document.querySelectorAll("main .screen").forEach(s=>s.classList.add("hide"));$("#"+id).classList.remove("hide");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));if(id==="read")loadSurah(activeSurah);if(id==="bookmarks")renderBookmarks();if(id==="practice")preparePractice();window.scrollTo(0,0)}
 async function get(url){const r=await fetch(url);if(!r.ok)throw Error("network");return r.json()}
 function surahTitle(s){return uiLanguage==="ar"?s.name+" · "+s.englishName:s.englishName}
 async function init(){const savedSurahs=localStorage.getItem("noor-surahs");try{surahs=(await get(API+"/surah")).data;localStorage.setItem("noor-surahs",JSON.stringify(surahs))}catch{surahs=JSON.parse(savedSurahs||"[]");if(!surahs.length)surahs=[{number:1,name:"الفَاتِحَة",englishName:"Al-Fatihah",englishNameTranslation:"The Opening",numberOfAyahs:7},{number:2,name:"البَقَرَة",englishName:"Al-Baqarah",englishNameTranslation:"The Cow",numberOfAyahs:286}]}
