@@ -18,7 +18,7 @@ Speech recognition is provided by the operating system. It is an approximate tra
 
 ## Android APK
 
-The **Noor Quran Android APK** GitHub Actions workflow builds a debug APK. Download the `noor-quran-android-apk` artifact from the workflow run.
+The **Noor Quran Android APK** workflow builds a debug APK and attaches the `.apk` directly to a GitHub Release. Download it from [latest Noor Quran release](https://github.com/KpLr0/Fil-/releases/latest) or use the direct file link: `https://github.com/KpLr0/Fil-/releases/latest/download/noor-quran.apk`. You can also download the archived Actions artifact, but it is a ZIP that must be extracted first.
 
 ## iOS IPA
 
